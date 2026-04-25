@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge KET: Week 3 Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Futuristic Academic Styling */
+        :root {
+            --bg-deep: #030811;
+            --bg-panel: rgba(10, 25, 50, 0.7);
+            --border-glow: #00c3ff;
+            --text-main: #e2f1ff;
+            --text-accent: #80d4ff;
+            --success: #00ff88;
+            --danger: #ff4757;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 195, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 195, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--bg-panel);
+            border: 1px solid rgba(0, 195, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 195, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .neon-text {
+            color: #ffffff;
+            text-shadow: 0 0 5px var(--border-glow), 0 0 15px var(--border-glow);
+        }
+
+        .accent-text { color: var(--text-accent); }
+
+        /* Top Bar Timer */
+        .hologram-bar {
+            background: linear-gradient(90deg, rgba(3,8,17,0.95) 0%, rgba(0,60,90,0.9) 50%, rgba(3,8,17,0.95) 100%);
+            border-bottom: 2px solid var(--border-glow);
+            box-shadow: 0 0 20px rgba(0, 195, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* Inputs */
+        .cyber-input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-family: 'Times New Roman', Times, serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .cyber-input:focus {
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+            background: rgba(0, 195, 255, 0.1);
+        }
+
+        /* Radio Buttons (Futuristic Choice Cards) */
+        .choice-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(0,195,255,0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .choice-label:hover {
+            background: rgba(0,195,255,0.1);
+            border-color: rgba(0,195,255,0.5);
+        }
+
+        .cyber-radio {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-glow);
+            border-radius: 50%;
+            margin-right: 12px;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            background: rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+        
+        .cyber-radio:checked {
+            background: var(--border-glow);
+            box-shadow: 0 0 10px var(--border-glow);
+        }
+        
+        .cyber-radio:checked::after {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; width: 8px; height: 8px;
+            background: white; border-radius: 50%;
+        }
+
+        .choice-label:has(.cyber-radio:checked) {
+            background: rgba(0,195,255,0.15);
+            border-color: var(--border-glow);
+            box-shadow: inset 0 0 15px rgba(0,195,255,0.2);
+        }
+
+        /* Animation */
+        .timer-pulse { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; color: var(--danger); text-shadow: 0 0 15px var(--danger); }
+            100% { opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 195, 255, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-glow); }
+        
+        /* Hexagon Shape */
+        .hex-shape {
+            width: 60px;
+            height: 67px;
+            background-color: rgba(0, 195, 255, 0.1);
+            border: 1px solid var(--border-glow);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--border-glow);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-lg leading-relaxed antialiased pb-20">
+
+    <!-- Pre-Exam Overlay -->
+    <div id="preExamOverlay" class="fixed inset-0 bg-[rgba(3,8,17,0.95)] z-[100] flex flex-col justify-center items-center backdrop-blur-md">
+        <div class="glass-panel p-10 max-w-lg w-full text-center border-2 border-[#00c3ff]">
+            <h1 class="text-4xl neon-text mb-2">Cambridge KET</h1>
+            <p class="text-xl text-gray-300 italic mb-8">Week 3 Quiz: Hobbies & Interests</p>
+            
+            <div class="text-left mb-6">
+                <label class="block text-[#00c3ff] uppercase tracking-widest text-sm mb-2">Student Name / ID</label>
+                <input type="text" id="studentNameInput" class="cyber-input w-full text-xl py-3" placeholder="Enter your name..." required>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 text-sm text-gray-400 mb-8 border-t border-[rgba(0,195,255,0.2)] pt-4">
+                <div><strong class="text-white">Duration:</strong> 25 Minutes</div>
+                <div><strong class="text-white">Total Marks:</strong> 48</div>
+                <div><strong class="text-white">Pass Mark:</strong> 34 (70%)</div>
+                <div><strong class="text-white">Format:</strong> Auto-Grade Word Export</div>
+            </div>
+
+            <button onclick="startExam()" class="w-full bg-transparent border-2 border-[#00c3ff] text-[#00c3ff] hover:bg-[#00c3ff] hover:text-black font-bold py-3 px-8 rounded transition-all tracking-widest uppercase shadow-[0_0_15px_rgba(0,195,255,0.4)]">
+                Initialize Protocol
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Timer Header -->
+    <header class="hologram-bar py-3 px-6 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 border border-[#00c3ff] flex items-center justify-center rounded-full bg-[rgba(0,195,255,0.1)]">
+                <span class="text-[#00c3ff] font-bold">A2</span>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-widest neon-text leading-tight hidden sm:block">Knowledge Assessment Terminal</h1>
+                <p class="text-xs text-gray-400 uppercase tracking-wider" id="displayStudentName">Candidate: pending...</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 bg-[rgba(0,0,0,0.6)] px-5 py-2 rounded border border-[#00c3ff]">
+            <span class="text-xs uppercase tracking-widest text-[#00c3ff] hidden md:inline">Time Remaining</span>
+            <div id="timer" class="text-3xl font-bold text-white tracking-widest" style="font-variant-numeric: tabular-nums;">25:00</div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 mt-8 space-y-10" id="examForm">
+
+        <!-- Visual Analytics Block -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel p-6 md:col-span-2 flex flex-col justify-center">
+                <h3 class="text-xl accent-text mb-2 border-b border-[rgba(0,195,255,0.3)] pb-2 inline-block">Diagnostic Target Overview</h3>
+                <p class="text-sm text-gray-300 mt-2 mb-4">This 48-question module assesses comprehension across 5 crucial domains. A score of 70% (34/48) or higher is required for protocol clearance.</p>
+                <div class="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-widest">
+                    <span class="bg-[rgba(0,195,255,0.1)] border border-[#00c3ff] px-3 py-1 rounded text-[#00c3ff]">Vocab (10)</span>
+                    <span class="bg-[rgba(0,195,255,0.1)] border border-[#00c3ff] px-3 py-1 rounded text-[#00c3ff]">Like + ing (10)</span>
+                    <span class="bg-[rgba(0,195,255,0.1)] border border-[#00c3ff] px-3 py-1 rounded text-[#00c3ff]">Can/Can't (10)</span>
+                    <span class="bg-[rgba(0,195,255,0.1)] border border-[#00c3ff] px-3 py-1 rounded text-[#00c3ff]">Mixed (10)</span>
+                    <span class="bg-[rgba(0,195,255,0.1)] border border-[#00c3ff] px-3 py-1 rounded text-[#00c3ff]">B1 Reading (8)</span>
+                </div>
+            </div>
+            <div class="glass-panel p-6 flex flex-col justify-center items-center relative">
+                <div class="hex-shape mb-2 shadow-[0_0_15px_rgba(0,195,255,0.4)]">
+                    48
+                </div>
+                <span class="text-sm font-bold text-white uppercase tracking-widest text-center mt-2">Total<br>Questions</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Quiz Container -->
+        <div id="quizSectionsContainer" class="space-y-10">
+            <!-- Sections will be injected here via JavaScript -->
+        </div>
+
+        <!-- Action Area -->
+        <div class="text-center pt-8 pb-12">
+            <button onclick="submitExam()" class="bg-[#00c3ff] text-black hover:bg-white font-bold py-4 px-12 rounded shadow-[0_0_20px_rgba(0,195,255,0.6)] transition-all tracking-widest uppercase text-xl">
+                Submit Terminal Protocol
+            </button>
+            <p class="mt-4 text-gray-400 text-sm">A Microsoft Word Document will be generated automatically containing your graded breakdown.</p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- Quiz Data ---
+        const quizData = [
+            // Section 1: Vocabulary
+            { id: 1, section: "Vocabulary", q: "Which one is a SPORT?", a: "reading", b: "tennis", c: "cinema", ans: "B" },
+            { id: 2, section: "Vocabulary", q: "Which one is a HOBBY?", a: "drawing", b: "football", c: "concert", ans: "A" },
+            { id: 3, section: "Vocabulary", q: "Which one is ENTERTAINMENT?", a: "running", b: "gardening", c: "cinema", ans: "C" },
+            { id: 4, section: "Vocabulary", q: "What do you call moving through water?", a: "cycling", b: "swimming", c: "singing", ans: "B" },
+            { id: 5, section: "Vocabulary", q: "What do you call making pictures with paint?", a: "painting", b: "cooking", c: "dancing", ans: "A" },
+            { id: 6, section: "Vocabulary", q: "A place to watch films is a ____.", a: "museum", b: "concert", c: "cinema", ans: "C" },
+            { id: 7, section: "Vocabulary", q: "____ is a team game with a ball over a net.", a: "Tennis", b: "Volleyball", c: "Chess", ans: "B" },
+            { id: 8, section: "Vocabulary", q: "Looking after plants and flowers is called ____.", a: "gardening", b: "collecting", c: "skating", ans: "A" },
+            { id: 9, section: "Vocabulary", q: "A live music show is a ____.", a: "cartoon", b: "concert", c: "museum", ans: "B" },
+            { id: 10, section: "Vocabulary", q: "What hobby uses a camera?", a: "cooking", b: "dancing", c: "photography", ans: "C" },
+            
+            // Section 2: Like + -ing
+            { id: 11, section: "Grammar: Like + -ing", q: "I love ____ books in the evening.", a: "read", b: "reading", c: "to read", ans: "B" },
+            { id: 12, section: "Grammar: Like + -ing", q: "She hates ____ early in the morning.", a: "get up", b: "to get up", c: "getting up", ans: "C" },
+            { id: 13, section: "Grammar: Like + -ing", q: "Do you enjoy ____ to music?", a: "listen", b: "listening", c: "listened", ans: "B" },
+            { id: 14, section: "Grammar: Like + -ing", q: "They like ____ in the park.", a: "to running", b: "ran", c: "running", ans: "C" },
+            { id: 15, section: "Grammar: Like + -ing", q: "He doesn't like ____ vegetables.", a: "eating", b: "eat", c: "eats", ans: "A" },
+            { id: 16, section: "Grammar: Like + -ing", q: "We love ____ pictures of animals.", a: "drawing", b: "draws", c: "draw", ans: "A" },
+            { id: 17, section: "Grammar: Like + -ing", q: "My mum enjoys ____ Thai food.", a: "cook", b: "cooking", c: "to cook", ans: "B" },
+            { id: 18, section: "Grammar: Like + -ing", q: "The children hate ____ homework on holidays.", a: "do", b: "did", c: "doing", ans: "C" },
+            { id: 19, section: "Grammar: Like + -ing", q: "Choose the correct sentence:", a: "I like swim.", b: "I like swimming.", c: "I like to swimming.", ans: "B" },
+            { id: 20, section: "Grammar: Like + -ing", q: "I really enjoy ____ chess with my friend.", a: "play", b: "playing", c: "played", ans: "B" },
+
+            // Section 3: Can/Can't
+            { id: 21, section: "Grammar: Can / Can't", q: "I ____ swim. I learned last summer.", a: "can", b: "can't", c: "cans", ans: "A" },
+            { id: 22, section: "Grammar: Can / Can't", q: "She ____ ride a horse — it's too difficult.", a: "can", b: "can't", c: "cans", ans: "B" },
+            { id: 23, section: "Grammar: Can / Can't", q: "____ you play the piano? — Yes, I can.", a: "Do", b: "Are", c: "Can", ans: "C" },
+            { id: 24, section: "Grammar: Can / Can't", q: "Birds ____ fly, but penguins ____.", a: "can / can't", b: "can't / can", c: "can / can", ans: "A" },
+            { id: 25, section: "Grammar: Can / Can't", q: "He's only 2 years old. He ____ read.", a: "can", b: "can't", c: "doesn't", ans: "B" },
+            { id: 26, section: "Grammar: Can / Can't", q: "Choose the correct short answer: 'Can you cook?' — '____'", a: "Yes, I do.", b: "Yes, I am.", c: "Yes, I can.", ans: "C" },
+            { id: 27, section: "Grammar: Can / Can't", q: "My dog is clever. It ____ open the door!", a: "can", b: "can't", c: "is", ans: "A" },
+            { id: 28, section: "Grammar: Can / Can't", q: "I ____ speak French, but I can speak English.", a: "can", b: "can't", c: "don't", ans: "B" },
+            { id: 29, section: "Grammar: Can / Can't", q: "Which sentence is correct?", a: "She can to dance.", b: "She cans dance.", c: "She can dance.", ans: "C" },
+            { id: 30, section: "Grammar: Can / Can't", q: "I ____ play the guitar very well — I practise every day.", a: "can", b: "can't", c: "am", ans: "A" },
+
+            // Section 4: Reading / Mixed
+            { id: 31, section: "Reading & Mixed Skills", q: "Read: 'Mia is 11. She loves photography.' How old is Mia?", a: "10", b: "11", c: "12", ans: "B" },
+            { id: 32, section: "Reading & Mixed Skills", q: "Read: 'I can play football, but I can't play tennis.' Which sport CAN'T the writer play?", a: "football", b: "basketball", c: "tennis", ans: "C" },
+            { id: 33, section: "Reading & Mixed Skills", q: "Choose the best reply: 'What's your hobby?'", a: "I'm fine, thanks.", b: "I enjoy reading.", c: "It's Monday.", ans: "B" },
+            { id: 34, section: "Reading & Mixed Skills", q: "Choose the best reply: 'Can you swim?'", a: "Yes, please.", b: "No, I can't.", c: "I'm 11.", ans: "B" },
+            { id: 35, section: "Reading & Mixed Skills", q: "Which word does NOT belong?", a: "tennis", b: "football", c: "cinema", ans: "C" },
+            { id: 36, section: "Reading & Mixed Skills", q: "Which word does NOT belong?", a: "drawing", b: "painting", c: "swimming", ans: "C" },
+            { id: 37, section: "Reading & Mixed Skills", q: "Spelling: 'swim' + -ing = ?", a: "swiming", b: "swimming", c: "swimmming", ans: "B" },
+            { id: 38, section: "Reading & Mixed Skills", q: "Spelling: 'dance' + -ing = ?", a: "danceing", b: "dancing", c: "dancying", ans: "B" },
+            { id: 39, section: "Reading & Mixed Skills", q: "Choose the correct question:", a: "You can play tennis?", b: "Can you play tennis?", c: "Do you can play tennis?", ans: "B" },
+            { id: 40, section: "Reading & Mixed Skills", q: "Choose the correct sentence:", a: "I like to dancing.", b: "I am like dance.", c: "I like dancing.", ans: "C" },
+
+            // Section 5: B1 Reading Extension
+            { id: 41, section: "B1 Reading Extension", passage: "<strong>Passage 1: A New Spin on Old Bikes</strong><br><br>My name is Leo. Two years ago, I found an old, rusty bicycle in my garage. Instead of throwing it away, I decided to fix it using online video tutorials. It took me three weeks, but the satisfaction of riding a bike I restored myself was incredible. Soon, my friends started bringing me their broken bikes. Now, I run a small weekend project called 'Wheelie Good' where I teach other teenagers how to repair bikes. It’s not just about mechanics; it’s about reducing waste and building confidence. Some people think it's a dirty job, but seeing a broken machine come back to life is an art.", q: "What is the main purpose of the passage?", a: "To explain how to repair a rusty bicycle.", b: "To describe how the writer's hobby grew into a community project.", c: "To persuade teenagers to ride bicycles instead of driving.", ans: "B" },
+            { id: 42, section: "B1 Reading Extension", q: "How did Leo learn to fix his first bicycle?", a: "He read a book about mechanics.", b: "He watched instructional videos on the internet.", c: "His friends taught him the skills.", ans: "B" },
+            { id: 43, section: "B1 Reading Extension", q: "According to Leo, what is a secondary benefit of his project?", a: "Making a lot of money at the weekend.", b: "Spending more time in his garage.", c: "Helping the environment by reducing waste.", ans: "C" },
+            { id: 44, section: "B1 Reading Extension", q: "What does the writer mean when he says fixing bikes is 'an art'?", a: "It requires a lot of expensive paint and tools.", b: "It is a creative process that brings something back to life.", c: "It is only for people who are naturally good at drawing.", ans: "B" },
+            { id: 45, section: "B1 Reading Extension", passage: "<strong>Passage 2: The Modern Treasure Hunt</strong><br><br>Geocaching is a modern-day treasure hunt that combines technology with outdoor adventure. Participants use a GPS receiver or mobile phone to hide and seek containers, called 'geocaches', at specific locations marked by coordinates all over the world. Last year, my sister and I discovered a hidden cache inside a fake rock in a local park. Inside was a logbook and a small plastic dinosaur. The rule is simple: if you take something from the box, you must leave something of equal or greater value. While some critics argue it encourages people to wander off marked trails and damage nature, responsible geocachers strictly follow the 'leave no trace' principle. For me, it transforms an ordinary hike into a thrilling mystery.", q: "What is the main idea of this text?", a: "To warn people about the dangers of getting lost while hiking.", b: "To introduce the hobby of geocaching and explain how it works.", c: "To argue that mobile phones should not be used in nature.", ans: "B" },
+            { id: 46, section: "B1 Reading Extension", q: "What did the writer find inside their first geocache?", a: "A GPS receiver and a mobile phone.", b: "A fake rock and some coordinates.", c: "A record book and a small toy.", ans: "C" },
+            { id: 47, section: "B1 Reading Extension", q: "What must a participant do if they take an item from a geocache?", a: "Replace it with something else that is just as good.", b: "Write a long story in the logbook.", c: "Move the container to a new, secret location.", ans: "A" },
+            { id: 48, section: "B1 Reading Extension", q: "How does the writer respond to the criticism of geocaching?", a: "By agreeing that the hobby damages local parks.", b: "By pointing out that good geocachers respect the environment.", c: "By suggesting that people should only geocache in cities.", ans: "B" }
+        ];
+
+        // --- Render UI ---
+        function renderQuiz() {
+            const container = document.getElementById('quizSectionsContainer');
+            const sections = [...new Set(quizData.map(q => q.section))];
+            
+            sections.forEach((secName, index) => {
+                const sectionQs = quizData.filter(q => q.section === secName);
+                
+                let html = `
+                <section class="glass-panel p-8 border-l-4 border-l-[#00c3ff]">
+                    <div class="mb-6">
+                        <h2 class="text-2xl neon-text tracking-widest"><span class="text-sm text-gray-400 block mb-1">PART ${index + 1}</span> ${secName}</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                `;
+
+                sectionQs.forEach(q => {
+                    if (q.passage) {
+                        html += `
+                            </div>
+                            <div class="bg-[rgba(0,195,255,0.05)] border border-[#00c3ff] p-6 rounded-lg text-white font-serif text-lg leading-relaxed mb-6 mt-4 shadow-[0_0_15px_rgba(0,195,255,0.1)]">
+                                ${q.passage}
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        `;
+                    }
+                    html += `
+                        <div class="bg-[rgba(0,0,0,0.3)] p-5 rounded border border-[rgba(0,195,255,0.1)]">
+                            <p class="mb-4 text-lg font-bold"><span class="text-[#00c3ff] mr-2">${q.id}.</span> ${q.q}</p>
+                            <div class="space-y-3">
+                                <label class="choice-label">
+                                    <input type="radio" name="q${q.id}" value="A" class="cyber-radio"> 
+                                    <span>A) ${q.a}</span>
+                                </label>
+                                <label class="choice-label">
+                                    <input type="radio" name="q${q.id}" value="B" class="cyber-radio"> 
+                                    <span>B) ${q.b}</span>
+                                </label>
+                                <label class="choice-label">
+                                    <input type="radio" name="q${q.id}" value="C" class="cyber-radio"> 
+                                    <span>C) ${q.c}</span>
+                                </label>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></section>`;
+                container.innerHTML += html;
+            });
+        }
+        
+        renderQuiz();
+
+        // --- State Management ---
+        let studentName = "";
+        let totalTime = 25 * 60; // 25 mins
+        let timerInterval;
+        let isSubmitted = false;
+
+        // --- Init Exam ---
+        function startExam() {
+            const nameInput = document.getElementById('studentNameInput').value.trim();
+            if(!nameInput) {
+                alert("Please enter your name to initialize the exam.");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('displayStudentName').textContent = `Candidate: ${studentName}`;
+            document.getElementById('preExamOverlay').style.display = 'none';
+            
+            // Start Timer
+            timerInterval = setInterval(() => {
+                totalTime--;
+                updateTimerDisplay();
+                if (totalTime <= 0) {
+                    clearInterval(timerInterval);
+                    if(!isSubmitted) forceSubmit();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('timer');
+            let m = Math.floor(totalTime / 60);
+            let s = totalTime % 60;
+            timerElement.textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            
+            if (totalTime <= 60 && totalTime > 0) {
+                timerElement.classList.add('timer-pulse');
+            } else {
+                timerElement.classList.remove('timer-pulse');
+            }
+        }
+
+        // --- Grading & Submission ---
+        function forceSubmit() {
+            alert("Time limit reached! Your protocol is being finalized automatically.");
+            submitExam();
+        }
+
+        function submitExam() {
+            if(isSubmitted) return;
+            
+            // Check if all answered (Optional but good UX)
+            let unanswered = 0;
+            for(let i=1; i<=48; i++) {
+                if(!document.querySelector(`input[name="q${i}"]:checked`)) unanswered++;
+            }
+            if(unanswered > 0 && totalTime > 0) {
+                if(!confirm(`You have ${unanswered} unanswered questions. Are you sure you want to submit?`)) return;
+            }
+
+            clearInterval(timerInterval);
+            isSubmitted = true;
+            
+            // Grading logic
+            let scores = {
+                "Vocabulary": 0,
+                "Grammar: Like + -ing": 0,
+                "Grammar: Can / Can't": 0,
+                "Reading & Mixed Skills": 0,
+                "B1 Reading Extension": 0,
+                "Total": 0
+            };
+
+            quizData.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                if (selected && selected.value === q.ans) {
+                    scores[q.section]++;
+                    scores["Total"]++;
+                }
+            });
+
+            const percent = Math.round((scores["Total"] / 48) * 100);
+            const passed = scores["Total"] >= 34;
+
+            generateWordDocument(scores, percent, passed);
+            
+            // Visual feedback on UI
+            document.body.innerHTML = `
+                <div class="min-h-screen flex flex-col justify-center items-center text-center p-8 bg-[var(--bg-deep)]">
+                    <h1 class="text-5xl neon-text mb-6">Protocol Terminated</h1>
+                    <div class="glass-panel p-10 max-w-xl w-full border-t-4 ${passed ? 'border-t-[#00ff88]' : 'border-t-[#ff4757]'}">
+                        <h2 class="text-3xl font-bold mb-2 text-white">Final Score: ${scores["Total"]} / 48</h2>
+                        <p class="text-xl mb-6 ${passed ? 'text-[#00ff88]' : 'text-[#ff4757]'}">${percent}% - ${passed ? 'PASS' : 'FAIL'}</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-left text-gray-300 mb-8 border-t border-[rgba(0,195,255,0.2)] pt-6">
+                            <div>Vocabulary: <span class="text-white float-right">${scores["Vocabulary"]}/10</span></div>
+                            <div>Like + -ing: <span class="text-white float-right">${scores["Grammar: Like + -ing"]}/10</span></div>
+                            <div>Can / Can't: <span class="text-white float-right">${scores["Grammar: Can / Can't"]}/10</span></div>
+                            <div>Mixed Skills: <span class="text-white float-right">${scores["Reading & Mixed Skills"]}/10</span></div>
+                            <div class="col-span-2">B1 Reading Extension: <span class="text-white float-right">${scores["B1 Reading Extension"]}/8</span></div>
+                        </div>
+
+                        <p class="text-gray-400 text-sm mb-8">Your Word Document Analytics Report is downloading automatically.</p>
+                        <button onclick="location.reload()" class="bg-transparent border border-[#00c3ff] text-[#00c3ff] py-3 px-8 rounded hover:bg-[#00c3ff] hover:text-black font-bold uppercase tracking-widest transition-all">Restart Assessment</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Word Document Export Logic ---
+        function generateWordDocument(scores, percent, passed) {
+            const dateStr = new Date().toLocaleDateString();
+            const passFailStatus = passed ? '<span style="color: green; font-weight: bold;">PASS</span>' : '<span style="color: red; font-weight: bold;">FAIL</span>';
+            
+            const htmlHeader = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>KET Quiz Score Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; font-size: 12pt; }
+                        h1 { font-size: 18pt; text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; color: #003366; }
+                        h2 { font-size: 14pt; margin-top: 20px; color: #003366; }
+                        .score-box { border: 1px solid #000; padding: 15px; margin-bottom: 20px; background-color: #f4f8fc; }
+                        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+                        th, td { border: 1px solid #666; padding: 8px; text-align: left; }
+                        th { background-color: #e2eff7; }
+                        .highlight { font-size: 16pt; font-weight: bold; }
+                    </style>
+                </head>
+                <body>
+            `;
+            
+            const htmlContent = `
+                <h1>Cambridge KET A2 - Week 3 Assessment Report</h1>
+                <p><strong>Candidate Name:</strong> ${studentName}</p>
+                <p><strong>Date:</strong> ${dateStr}</p>
+                <p><strong>Assessment Topic:</strong> Hobbies & Interests</p>
+                
+                <div class="score-box">
+                    <h2>Terminal Diagnostics Summary</h2>
+                    <p><strong>Overall Score:</strong> <span class="highlight">${scores["Total"]} / 48</span></p>
+                    <p><strong>Percentage:</strong> ${percent}%</p>
+                    <p><strong>Protocol Status (Req. 70%):</strong> ${passFailStatus}</p>
+                </div>
+
+                <h2>Breakdown by Assessment Module</h2>
+                <table>
+                    <tr>
+                        <th>Module Area</th>
+                        <th>Questions</th>
+                        <th>Score Obtained</th>
+                        <th>Max Possible</th>
+                    </tr>
+                    <tr>
+                        <td>1. Vocabulary (Sports, Hobbies, Entertainment)</td>
+                        <td>Q1 - Q10</td>
+                        <td>${scores["Vocabulary"]}</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>2. Grammar (Like/Love/Hate + -ing)</td>
+                        <td>Q11 - Q20</td>
+                        <td>${scores["Grammar: Like + -ing"]}</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>3. Grammar (Modals: Can / Can't)</td>
+                        <td>Q21 - Q30</td>
+                        <td>${scores["Grammar: Can / Can't"]}</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>4. Reading & Mixed KET Skills</td>
+                        <td>Q31 - Q40</td>
+                        <td>${scores["Reading & Mixed Skills"]}</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>5. B1 Reading Extension (Main Idea, Analytical, Critical)</td>
+                        <td>Q41 - Q48</td>
+                        <td>${scores["B1 Reading Extension"]}</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: right; font-weight: bold;">TOTAL:</td>
+                        <td style="font-weight: bold;">${scores["Total"]}</td>
+                        <td style="font-weight: bold;">48</td>
+                    </tr>
+                </table>
+                
+                <br><br>
+                <p style="text-align: center; font-size: 10pt; color: #666;">Generated automatically by the KET Cyber-Assessment Terminal.</p>
+            `;
+
+            const htmlFooter = `</body></html>`;
+            const fullHtml = htmlHeader + htmlContent + htmlFooter;
+            
+            // Create Blob and Download
+            const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `KET_Quiz3_Report_${studentName.replace(/\s+/g, '_')}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
